@@ -18,18 +18,26 @@ import java.util.Map;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Activity {
+
     private String id;
     private String userId;
     private ActivityType type;
+
     private Integer duration;
     private Integer caloriesBurned;
+
+    // ✅ NEW FIELDS
+    private Double distance;
+    private String intensity;
+    private Integer avgHeartRate;
+
     private LocalDateTime startTime;
 
     @Field("metrics")
-    private Map<String,Object> additionalMetrices;
+    private Map<String, Object> additionalMetrices;
+
     @CreatedDate
     private LocalDateTime createdAt;
     @LastModifiedDate
     private LocalDateTime updatedAt;
-
 }

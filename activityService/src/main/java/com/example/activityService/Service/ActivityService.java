@@ -38,9 +38,16 @@ public class ActivityService {
                 .type(request.getType())
                 .duration(request.getDuration())
                 .caloriesBurned(request.getCaloriesBurned())
+
+                // ✅ NEW
+                .distance(request.getDistance())
+                .intensity(request.getIntensity())
+                .avgHeartRate(request.getAvgHeartRate())
+
                 .startTime(request.getStartTime())
                 .additionalMetrices(request.getAdditionalMetrices())
                 .build();
+
 
         Activity savedActivity = activityRepository.save(activity);
 
@@ -64,6 +71,9 @@ public class ActivityService {
         response.setAdditionalMetrices(savedActivity.getAdditionalMetrices());
         response.setCreatedAt(savedActivity.getCreatedAt());
         response.setUpdatedAt(savedActivity.getUpdatedAt());
+        response.setDistance(savedActivity.getDistance());
+        response.setIntensity(savedActivity.getIntensity());
+        response.setAvgHeartRate(savedActivity.getAvgHeartRate());
         return response;
     }
 

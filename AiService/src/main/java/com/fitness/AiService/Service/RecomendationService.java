@@ -6,18 +6,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class RecomendationService {
-    public final RecomendationRepository recomendationRepository;
+
+    private final RecomendationRepository recomendationRepository;
 
     public List<Recomendation> getUserRecomendation(String userId) {
-          return recomendationRepository.findByUserId(userId);
+        return recomendationRepository.findByUserId(userId);
     }
 
-    public  Recomendation getActivityRecomendation(String activityId) {
-        return recomendationRepository.findByActivityId(activityId).orElseThrow(()->new RuntimeException("No recomendation found for this Activity : "+activityId));
-
+    public Optional<Recomendation> getActivityRecomendation(String activityId) {
+        return recomendationRepository.findByActivityId(activityId);
     }
 }

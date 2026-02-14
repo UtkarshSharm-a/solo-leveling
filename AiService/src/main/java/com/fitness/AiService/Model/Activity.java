@@ -11,21 +11,28 @@ import org.springframework.data.mongodb.core.mapping.Field;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-@Document(collection = "activities")
 @Data
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Document(collection = "activities")
 public class Activity {
+
     private String id;
     private String userId;
-    private com.fitness.AiService.Model.ActivityType type;
+    private ActivityType type;
+
     private Integer duration;
     private Integer caloriesBurned;
-    private LocalDateTime startTime;
 
-    @Field("metrics")
-    private Map<String,Object> additionalMetrices;
+    // ✅ NEW FIELDS
+    private Double distance;
+    private String intensity;
+    private Integer avgHeartRate;
+
+    private LocalDateTime startTime;
+    private Map<String, Object> additionalMetrices;
+
     @CreatedDate
     private LocalDateTime createdAt;
     @LastModifiedDate

@@ -9,46 +9,64 @@ import ActivityList from "./components/ActivityList";
 import ActivityForm from "./components/ActivityForm";
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 
-// Create a modern theme
+// Create a gamified dark theme with neon purple
 const theme = createTheme({
   palette: {
+    mode: 'dark',
     primary: {
-      main: '#2563eb',
-      light: '#60a5fa',
-      dark: '#1d4ed8',
+      main: '#a855f7', // Purple neon
+      light: '#d8b4fe',
+      dark: '#7e22ce',
     },
     secondary: {
-      main: '#7c3aed',
+      main: '#ec4899', // Pink neon
+      light: '#f472b6',
+      dark: '#be185d',
     },
     background: {
-      default: '#f8fafc',
-      paper: '#ffffff',
+      default: '#0f0f1e',
+      paper: '#1a1a2e',
+    },
+    success: {
+      main: '#10b981',
+    },
+    error: {
+      main: '#ef4444',
     },
   },
   typography: {
-    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif',
+    h1: {
+      fontWeight: 800,
+      fontSize: '2.5rem',
+    },
     h4: {
       fontWeight: 700,
+      textShadow: '0 0 10px rgba(168, 85, 247, 0.3)',
     },
     h5: {
       fontWeight: 600,
+      textShadow: '0 0 8px rgba(168, 85, 247, 0.2)',
     },
     h6: {
       fontWeight: 600,
     },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 16,
   },
   components: {
     MuiCard: {
       styleOverrides: {
         root: {
-          boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-          border: '1px solid #e2e8f0',
+          background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+          border: '1px solid rgba(168, 85, 247, 0.3)',
+          boxShadow: '0 0 20px rgba(168, 85, 247, 0.15), inset 0 0 20px rgba(168, 85, 247, 0.05)',
           transition: 'all 0.3s ease-in-out',
           '&:hover': {
-            boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+            boxShadow: '0 0 30px rgba(168, 85, 247, 0.3), inset 0 0 30px rgba(168, 85, 247, 0.1)',
+            borderColor: 'rgba(168, 85, 247, 0.6)',
+            transform: 'translateY(-4px)',
           },
         },
       },
@@ -57,16 +75,37 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           textTransform: 'none',
-          fontWeight: 600,
-          borderRadius: 8,
-          padding: '8px 16px',
-          transition: 'all 0.2s ease-in-out',
+          fontWeight: 700,
+          borderRadius: 12,
+          padding: '10px 24px',
+          transition: 'all 0.3s ease-in-out',
+          position: 'relative',
+          overflow: 'hidden',
         },
         contained: {
-          boxShadow: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+          background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
+          boxShadow: '0 0 15px rgba(168, 85, 247, 0.4)',
           '&:hover': {
-            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-            transform: 'translateY(-1px)',
+            boxShadow: '0 0 25px rgba(168, 85, 247, 0.6)',
+            transform: 'translateY(-2px)',
+          },
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            color: '#fff',
+            '& fieldset': {
+              borderColor: 'rgba(168, 85, 247, 0.3)',
+            },
+            '&:hover fieldset': {
+              borderColor: 'rgba(168, 85, 247, 0.5)',
+            },
+            '&.Mui-focused fieldset': {
+              borderColor: '#a855f7',
+            },
           },
         },
       },
@@ -76,12 +115,43 @@ const theme = createTheme({
 
 const ActivitiesPage = () => {
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Box sx={{ mb: 4 }}>
-        <ActivityForm onActivityAdded={() => window.location.reload()} />
-      </Box>
-      <ActivityList />
-    </Container>
+    <Box sx={{ 
+      background: 'linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%)',
+      minHeight: '100vh',
+      py: 4,
+    }}>
+      <Container maxWidth="lg">
+        {/* Header */}
+        <Box sx={{ mb: 5 }}>
+          <Typography 
+            variant="h4"
+            sx={{
+              fontWeight: 900,
+              fontSize: '2.5rem',
+              background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
+              backgroundClip: 'text',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              mb: 2,
+              letterSpacing: '-1px',
+            }}
+          >
+            ⚡ FITNESS QUEST LOG
+          </Typography>
+          <Typography sx={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem' }}>
+            Track your workouts and level up your fitness stats
+          </Typography>
+        </Box>
+
+        {/* Activity Form */}
+        <Box sx={{ mb: 5 }}>
+          <ActivityForm onActivityAdded={() => window.location.reload()} />
+        </Box>
+
+        {/* Activity List */}
+        <ActivityList />
+      </Container>
+    </Box>
   );
 }
 
@@ -105,77 +175,135 @@ function App() {
           <Box
             sx={{
               minHeight: '100vh',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              background: 'linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #2d1b42 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              position: 'relative',
+              overflow: 'hidden',
+              '&::before': {
+                content: '""',
+                position: 'absolute',
+                top: '-50%',
+                right: '-10%',
+                width: '400px',
+                height: '400px',
+                borderRadius: '50%',
+                background: 'rgba(168, 85, 247, 0.1)',
+                filter: 'blur(80px)',
+              },
+              '&::after': {
+                content: '""',
+                position: 'absolute',
+                bottom: '-50%',
+                left: '-10%',
+                width: '400px',
+                height: '400px',
+                borderRadius: '50%',
+                background: 'rgba(236, 72, 153, 0.1)',
+                filter: 'blur(80px)',
+              },
             }}
           >
             <Box
               sx={{
-                background: 'white',
-                padding: 4,
-                borderRadius: 4,
-                boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+                position: 'relative',
                 textAlign: 'center',
-                maxWidth: 400,
+                maxWidth: 500,
                 width: '90%',
+                zIndex: 1,
               }}
             >
-              <FitnessCenterIcon 
+              <Typography 
+                variant="h1" 
                 sx={{ 
-                  fontSize: 48, 
-                  color: 'primary.main',
-                  mb: 2 
-                }} 
-              />
-              <Typography variant="h4" gutterBottom sx={{ fontWeight: 700, color: 'primary.main' }}>
-                FitTrack
+                  fontSize: '3.5rem',
+                  background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
+                  backgroundClip: 'text',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  fontWeight: 900,
+                  mb: 2,
+                  letterSpacing: '-2px',
+                }}
+              >
+                FITTRACK
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-                Track your activities and get AI-powered recommendations
-              </Typography>
+              <Box sx={{ mb: 3 }}>
+                <Typography 
+                  sx={{ 
+                    fontSize: '1.2rem',
+                    color: '#d8b4fe',
+                    mb: 2,
+                    textShadow: '0 0 20px rgba(168, 85, 247, 0.3)',
+                    fontWeight: 600,
+                  }}
+                >
+                  Level Up Your Fitness Journey
+                </Typography>
+                <Typography variant="body1" color="rgba(255, 255, 255, 0.7)" sx={{ mb: 3, lineHeight: 1.8 }}>
+                  Track activities, unlock achievements, and get AI-powered personalized recommendations. Transform your fitness with gamified progression.
+                </Typography>
+              </Box>
               <Button 
                 variant="contained" 
                 size="large"
                 onClick={() => { logIn(); }}
                 sx={{
-                  px: 4,
-                  py: 1.5,
+                  px: 6,
+                  py: 2,
                   fontSize: '1.1rem',
+                  fontWeight: 700,
+                  background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
+                  boxShadow: '0 0 30px rgba(168, 85, 247, 0.4)',
+                  '&:hover': {
+                    boxShadow: '0 0 50px rgba(168, 85, 247, 0.6)',
+                    transform: 'translateY(-3px)',
+                  },
                 }}
               >
-                Get Started
+                Start Your Adventure
               </Button>
             </Box>
           </Box>
         ) : (
-          <Box sx={{ flexGrow: 1 }}>
+          <Box sx={{ flexGrow: 1, background: 'linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%)', minHeight: '100vh' }}>
             <AppBar 
               position="static" 
               elevation={0}
               sx={{ 
-                background: 'white', 
-                color: 'text.primary',
-                borderBottom: '1px solid',
-                borderColor: 'grey.200',
+                background: 'linear-gradient(90deg, #1a1a2e 0%, #2d1b42 100%)',
+                borderBottom: '1px solid rgba(168, 85, 247, 0.2)',
+                backdropFilter: 'blur(10px)',
               }}
             >
               <Toolbar>
-                <FitnessCenterIcon sx={{ mr: 2, color: 'primary.main' }} />
-                <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 700 }}>
-                  FitTrack
+                <FitnessCenterIcon sx={{ mr: 2, color: '#a855f7', fontSize: 32 }} />
+                <Typography 
+                  variant="h6" 
+                  component="div" 
+                  sx={{ 
+                    flexGrow: 1, 
+                    fontWeight: 900,
+                    fontSize: '1.5rem',
+                    background: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
+                    backgroundClip: 'text',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  FITTRACK
                 </Typography>
                 <Button 
                   variant="outlined" 
                   onClick={logOut}
                   sx={{
-                    borderColor: 'grey.300',
-                    color: 'text.primary',
+                    borderColor: 'rgba(168, 85, 247, 0.5)',
+                    color: '#a855f7',
+                    fontWeight: 600,
                     '&:hover': {
-                      borderColor: 'primary.main',
-                      backgroundColor: 'primary.light',
-                      color: 'white',
+                      background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%)',
+                      borderColor: '#a855f7',
                     },
                   }}
                 >
